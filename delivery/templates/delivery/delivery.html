@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}قائمة التوصيلات{% endblock %}
+
+{% block content %}
+<div>
+    <h2>قائمة طلبات التوصيل</h2>
+    <hr>
+
+    {% if perms.delivery.add_delivery %}
+    <h3>إضافة طلب توصيل جديد</h3>
+    <form method="post" style="margin-bottom: 20px;">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+        <p>
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label><br>
+            {{ field }}
+            {% for error in field.errors %}
+            <span style="color:red;">{{ error }}</span><br>
+            {% endfor %}
+        </p>
+        {% endfor %}
+        <p><input type="submit" value="إضافة طلب توصيل"></p>
+    </form>
+    <hr>
+    {% else %}
+    <p>لا تملك صلاحية إضافة طلبات توصيل جديدة.</p>
+    {% endif %}
+
+    <h3>طلبات التوصيل المسجلة</h3>
+    <table border="1" cellpadding="5" cellspacing="0" style="width: 100%;">
+        <thead>
+            <tr>
+                <th>اسم العميل</th>
+                <th>العنوان</th>
+                <th>الهاتف</th>
+                <th>عمر العميل</th>
+                <th>حالة التوصيل</th>
+                <th>الإجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for delivery in deliveries %}
+            <tr>
+                <td>{{ delivery.customer_name }}</td>
+                <td>{{ delivery.address }}</td>
+                <td>{{ delivery.phone }}</td>
+                <td>{{ delivery.age }}</td>
+                <td>{{ delivery.get_status_display }}</td>
+                <td>
+                    {% if perms.delivery.change_delivery %}
+                    <a href="{% url 'delivery_edit' delivery.pk %}">تعديل</a>
+                    {% endif %}
+                    {% if perms.delivery.delete_delivery %}
+                    | <a href="{% url 'delivery_delete' delivery.pk %}">حذف</a>
+                    {% endif %}
+                    {% if not perms.delivery.change_delivery and not perms.delivery.delete_delivery %}
+                    لا توجد صلاحيات
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">لا توجد طلبات توصيل مسجلة حالياً.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

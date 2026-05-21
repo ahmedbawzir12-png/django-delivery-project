@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}إنشاء حساب جديد{% endblock %}
+
+{% block content %}
+<div>
+    <h2>إنشاء حساب جديد</h2>
+    <hr>
+    <form method="post" style="max-width: 400px;">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+            <p>
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                    {% if field.field.required %}<span style="color:red;">*</span>{% endif %}
+                </label><br>
+                {{ field }}
+                {% if field.help_text %}
+                    <br><small>{{ field.help_text|safe }}</small>
+                {% endif %}
+                {% for error in field.errors %}
+                    <br><span style="color:red;">{{ error }}</span>
+                {% endfor %}
+            </p>
+        {% endfor %}
+        <p>
+            <input type="submit" value="تسجيل">
+        </p>
+    </form>
+    <p>لديك حساب بالفعل؟ <a href="{% url 'login' %}">تسجيل الدخول</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}تفاصيل المنتج: {{ product.name }}{% endblock %}
+
+{% block content %}
+<div>
+    <h2>تفاصيل المنتج: {{ product.name }}</h2>
+    <hr>
+    
+    <div style="margin-bottom: 20px;">
+        <a href="{% url 'product_list' %}">العودة للقائمة</a>
+        {% if perms.delivery.change_product %}
+            | <a href="{% url 'product_edit' product.pk %}">تعديل</a>
+        {% endif %}
+        {% if perms.delivery.delete_product %}
+            | <a href="{% url 'product_delete' product.pk %}">حذف</a>
+        {% endif %}
+    </div>
+
+    <table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <th>الصورة</th>
+            <td>
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" width="200">
+                {% else %}
+                    لا توجد صورة
+                {% endif %}
+            </td>
+        </tr>
+        <tr>
+            <th>رقم المنتج</th>
+            <td>{{ product.id }}</td>
+        </tr>
+        <tr>
+            <th>اسم المنتج</th>
+            <td>{{ product.name }}</td>
+        </tr>
+        <tr>
+            <th>السعر</th>
+            <td>{{ product.price }}</td>
+        </tr>
+        <tr>
+            <th>الكمية المتاحة</th>
+            <td>{{ product.quantity }}</td>
+        </tr>
+        <tr>
+            <th>الوصف</th>
+            <td>
+                {% if product.description %}
+                    {{ product.description|linebreaks }}
+                {% else %}
+                    لا يوجد وصف.
+                {% endif %}
+            </td>
+        </tr>
+    </table>
+</div>
+{% endblock %}

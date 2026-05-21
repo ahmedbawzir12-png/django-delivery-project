@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}تأكيد حذف طلب التوصيل{% endblock %}
+
+{% block content %}
+<div>
+    <h2>تأكيد حذف طلب التوصيل</h2>
+    <hr>
+    <p>هل أنت متأكد من حذف طلب التوصيل الخاص بـ: <strong>{{ object.customer_name }}</strong>؟</p>
+    <p>تنبيه: لا يمكن التراجع عن هذا الإجراء.</p>
+    <form method="post">
+        {% csrf_token %}
+        <input type="submit" value="نعم، احذف">
+        <a href="{% url 'delivery_list' %}">إلغاء</a>
+    </form>
+</div>
+{% endblock %}

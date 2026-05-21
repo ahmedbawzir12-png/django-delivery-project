@@ -1,0 +1,27 @@
+<h1>متجر الساعات الرجالية</h1>
+
+<h2>الساعات المتوفرة</h2>
+
+{% for watch in watches %}
+
+<div style="border:1px solid #ccc; padding:10px; margin:10px; width:250px;">
+
+<img src="{{ watch.image.url }}" width="150">
+
+<h3>{{ watch.name }}</h3>
+
+<p>الماركة: {{ watch.brand }}</p>
+
+<p>السعر: {{ watch.price }} $</p>
+
+<a href="/watch/{{ watch.id }}/">عرض التفاصيل</a>
+
+</div>
+
+{% endfor %}
+
+
+
+
+
+

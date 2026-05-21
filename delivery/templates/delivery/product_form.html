@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if object %}تعديل المنتج: {{ object.name }}{% else %}إضافة منتج جديد{% endif %}{% endblock %}
+
+{% block content %}
+<div>
+    <h2>{% if object %}تعديل بيانات المنتج{% else %}إضافة منتج جديد{% endif %}</h2>
+    <hr>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+            <p>
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                    {% if field.field.required %}<span style="color:red;">*</span>{% endif %}
+                </label><br>
+                {{ field }}
+                {% if field.help_text %}
+                    <br><small>{{ field.help_text }}</small>
+                {% endif %}
+                {% for error in field.errors %}
+                    <br><span style="color:red;">{{ error }}</span>
+                {% endfor %}
+            </p>
+        {% endfor %}
+        <p>
+            <input type="submit" value="حفظ البيانات">
+            <a href="{% url 'product_list' %}">إلغاء</a>
+        </p>
+    </form>
+</div>
+{% endblock %}

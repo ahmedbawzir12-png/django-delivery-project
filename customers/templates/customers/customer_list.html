@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}قائمة العملاء{% endblock %}
+
+{% block content %}
+<div>
+    <h2>قائمة العملاء</h2>
+    <hr>
+
+    {% if perms.customers.add_customer %}
+        <h3>إضافة عميل جديد</h3>
+        <form method="post" style="margin-bottom: 20px;">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                <p>
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label><br>
+                    {{ field }}
+                    {% for error in field.errors %}
+                        <span style="color:red;">{{ error }}</span><br>
+                    {% endfor %}
+                </p>
+            {% endfor %}
+            <p><input type="submit" value="إضافة العميل"></p>
+        </form>
+        <hr>
+    {% else %}
+        <p>لا تملك صلاحية إضافة عملاء جدد.</p>
+    {% endif %}
+
+    <h3>العملاء المسجلين</h3>
+    <table border="1" cellpadding="5" cellspacing="0" style="width: 100%;">
+        <thead>
+            <tr>
+                <th>الاسم</th>
+                <th>الهاتف</th>
+                <th>العنوان</th>
+                <th>الإجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for customer in customers %}
+                <tr>
+                    <td>{{ customer.name }}</td>
+                    <td>{{ customer.phone }}</td>
+                    <td>{{ customer.address }}</td>
+                    <td>
+                        {% if perms.customers.change_customer %}
+                            <a href="{% url 'customer_edit' customer.pk %}">تعديل</a>
+                        {% endif %}
+                        {% if perms.customers.delete_customer %}
+                            | <a href="{% url 'customer_delete' customer.pk %}">حذف</a>
+                        {% endif %}
+                        {% if not perms.customers.change_customer and not perms.customers.delete_customer %}
+                            لا توجد صلاحيات
+                        {% endif %}
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4">لا يوجد عملاء مسجلين حالياً.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}تأكيد حذف العميل{% endblock %}
+
+{% block content %}
+<div>
+    <h2>تأكيد حذف العميل</h2>
+    <hr>
+    <p>هل أنت متأكد من حذف بيانات العميل: <strong>{{ object.name }}</strong>؟</p>
+    <p>تنبيه: لا يمكن التراجع عن هذا الإجراء.</p>
+    <form method="post">
+        {% csrf_token %}
+        <input type="submit" value="نعم، احذف العميل">
+        <a href="{% url 'customer_list' %}">إلغاء</a>
+    </form>
+</div>
+{% endblock %}

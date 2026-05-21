@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}نظام إدارة العملاء والتوصيل{% endblock %}</title>
+    <!-- Bootstrap 5 RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" integrity="sha384-dpuaG1suU0eT09tx5plTaGMLBsfDLzUCCUXOY2j/LSvXYuG6Bqs43ALlhIqAJVRb" crossorigin="anonymous">
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        /* Navbar Styling - unchanged */
+        .navbar-custom {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .navbar-custom .navbar-brand {
+            font-weight: 800;
+            color: #ffffff;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .navbar-custom .nav-link {
+            color: rgba(255,255,255,0.85);
+            font-weight: 600;
+            padding: 8px 16px !important;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        .navbar-custom .btn-auth {
+            border-radius: 6px;
+            font-weight: 600;
+            padding: 6px 16px;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- Dynamic Modern Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom py-3 mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'customer_list' %}">
+                <i class="bi bi-box-seam-fill"></i> نظام التخزين والتوصيل
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <!-- Home (Points to Customers List which is /) -->
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'customer_list' %}">
+                            <i class="bi bi-house-door-fill"></i> الرئيسية
+                        </a>
+                    </li>
+                    
+                    {% if user.is_authenticated %}
+                        <!-- Customers page -->
+                        <li class="nav-item">
+                            <a class="nav-link {% if 'customer' in request.path and request.path != '/' %}active{% endif %}" href="{% url 'customer_list' %}">
+                                <i class="bi bi-people-fill"></i> العملاء
+                            </a>
+                        </li>
+                        <!-- Deliveries page -->
+                        <li class="nav-item">
+                            <a class="nav-link {% if 'delivery' in request.path %}active{% endif %}" href="{% url 'delivery_list' %}">
+                                <i class="bi bi-truck"></i> التوصيل
+                            </a>
+                        </li>
+                        <!-- Products page -->
+                        <li class="nav-item">
+                            <a class="nav-link {% if 'product' in request.path %}active{% endif %}" href="{% url 'product_list' %}">
+                                <i class="bi bi-grid-3x3-gap-fill"></i> المنتجات
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+                
+                <div class="d-flex align-items-center gap-3">
+                    {% if user.is_authenticated %}
+                        <span class="text-white font-weight-bold">
+                            <i class="bi bi-person-circle"></i> مرحباً، {{ user.username }}
+                        </span>
+                        <a href="{% url 'logout' %}" class="btn btn-outline-light btn-auth btn-sm">
+                            <i class="bi bi-box-arrow-right"></i> تسجيل الخروج
+                        </a>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="btn btn-outline-light btn-auth btn-sm">
+                            <i class="bi bi-box-arrow-in-left"></i> تسجيل الدخول
+                        </a>
+                        <a href="{% url 'register' %}" class="btn btn-light text-primary btn-auth btn-sm">
+                            <i class="bi bi-person-plus-fill"></i> إنشاء حساب
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container" style="margin-top: 20px; margin-bottom: 20px;">
+        <!-- Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <p><strong>{{ message }}</strong></p>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Main Content Block -->
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <hr>
+    <p style="text-align:center;">© 2026 نظام إدارة العملاء والتوصيل والمنتجات</p>
+
+    <!-- Bootstrap 5 Bundle JS (with Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
